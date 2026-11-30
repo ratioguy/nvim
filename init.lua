@@ -14,15 +14,7 @@ vim.pack.add({
 
 -- Settings
 
--- Set relative number
-vim.o.relativenumber = true
-vim.o.cursorline = true
-vim.o.cursorlineopt = "number"
-
--- Set Space as the leader key
-vim.g.mapleader = " "
-vim.g.maplocalleader = " "
-vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
+-- Appearence
 
 -- Set colourscheme to gruvbox dark
 vim.o.background = "dark"
@@ -33,41 +25,58 @@ vim.cmd("colorscheme gruvbox")
 vim.cmd("hi SignColumn guibg=none")
 vim.o.signcolumn = "yes" 
 
--- Disable swapfile
-vim.o.swapfile = false 
-
--- Make mouse copy from terminal
-vim.o.mouse = "c"
-
--- Case insensitive searching
-vim.o.ignorecase = true 
-
--- Set smartsearch for easymotion
-vim.g.EasyMotion_smartcase = 1
-
 -- Set number width
 vim.o.numberwidth = 1
+
+
+-- Highlight cursor
+vim.o.cursorline = true
+-- vim.o.cursorlineopt = "number"
 
 -- Set tab size
 vim.o.tabstop = 4
 vim.o.shiftwidth= 4
 vim.o.expandtab = true
 
+-- Functionality
+
+-- Set relative number
+vim.o.relativenumber = true
+
+-- Set Space as the leader key
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
+
+-- Make mouse copy from terminal
+vim.o.mouse = "c"
+
+-- Case insensitive searching
+-- vim.o.ignorecase = true 
+
+-- Fix annoyances 
+
 -- Make the backspace key work as intended 
 vim.opt.backspace = {'indent', 'eol', 'start'}
 
+-- Disable swapfile
+vim.o.swapfile = false 
+
 -- Disable auto comment
 vim.o.paste = true
-
--- Options
-
--- Bind FZF filebrowser to Ctrl + p
-vim.keymap.set("n", "<C-p>", "<cmd>FzfLua files<CR>", { desc = "Toggle fzf window" })
 
 -- Macros
 
 -- Shell start of script
 vim.cmd("let @s='ggO#!/bin/shj0'")
+
+-- Plugin stuff
+
+-- Bind FZF filebrowser to Ctrl + p
+vim.keymap.set("n", "<C-p>", "<cmd>FzfLua files<CR>", { desc = "Toggle fzf window" })
+
+-- Set smartsearch for easymotion
+-- vim.g.EasyMotion_smartcase = 1
 
 -- Require plugin configs
 require('plugins.indent-blankline')
